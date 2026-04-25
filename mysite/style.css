@@ -1,0 +1,126 @@
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 暗黑主题全局样式 */
+body {
+  background: #0a0a0a;
+  color: #fff;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* 导航链接样式 */
+nav a {
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #0ff !important;
+}
+
+/* 霓虹光效按钮 */
+.neon-btn {
+  background: #000;
+  color: #0ff;
+  border: 1px solid #0ff;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.neon-btn:hover {
+  box-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  transform: translateY(-2px);
+}
+
+/* 项目卡片容器 - 控制一行两个 */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 50px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 项目卡片主体 - 尺寸适中、美观 */
+.project-card {
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding: 24px;
+  border: 1px solid #222;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  border-color: #ff0000;
+}
+
+/* 卡片标题 */
+.project-header h3 {
+  font-size: 1.25rem;
+  color: #0ff;
+  margin-bottom: 6px;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+}
+
+/* 副标题 */
+.project-subtitle {
+  color: #ccc;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* 图片区域 - 两张图片并排 */
+.project-images {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* 统一图片容器尺寸 */
+.image-container {
+  flex: 1;
+  text-align: center;
+}
+
+/* 统一图片大小 + 圆角美观 */
+.image-container img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover; /* 自动裁剪，不变形 */
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* 图片说明文字 */
+.image-caption {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* 项目描述 */
+.project-description {
+  color: #eee;
+  font-size: 0.95rem;
+}
+
+/* 视差滚动区域 */
+.parallax {
+  height: 100vh;
+  background: url('https://via.placeholder.com/1920x1080/000000/ffffff?text=Dark+Parallax') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

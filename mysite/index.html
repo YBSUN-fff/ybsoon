@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孙彦博的个人主页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    /* 导航栏 */
+    nav {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      background: #000;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* 导航标题：橙色光晕 */
+    nav h2 {
+      color: #ff8800;
+      text-shadow: 0 0 8px #ff8800;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    /* 导航文字：浅蓝色 */
+    nav a {
+      color: #88ddff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ff8800;
+      text-shadow: 0 0 10px #ff8800;
+    }
+
+    /* 首页主标题 橙色光晕 */
+    .parallax {
+      height: 100vh;
+      background: url('https://via.placeholder.com/1920x1080/000000/ffffff?text=Dark+Parallax') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .parallax h1 {
+      font-size: 4rem;
+      color: #ff8800;
+      text-shadow: 0 0 10px #ff8800, 0 0 25px #ff6600;
+    }
+
+
+/* 关于我容器 + 左右布局 */
+#about {
+  padding: 40px 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #111;
+  border-radius: 12px;
+  border: 1px solid #222;
+  margin-top: 30px;
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+.about-content {
+  flex: 1;
+}
+/* 右侧图片区域 修复溢出 */
+.about-images {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 200px;
+  flex-shrink: 0;
+}
+.about-images img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+    /* 板块标题：橙色光晕 */
+    #about h2 {
+      color: #ff8800;
+      font-size: 1.6rem;
+      text-shadow: 0 0 8px #ff8800;
+      margin-bottom: 30px;
+    }
+    /* 正文内容：白色 */
+    .about-content p {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin: 12px 0;
+    }
+    /* 简历提示文字：浅蓝 */
+    .resume-tip {
+      color: #88ddff;
+      margin: 15px 0 10px;
+    }
+    /* 简历按钮 橙色主题 */
+    .resume-btn {
+      display: inline-block;
+      background: #000;
+      color: #ff8800;
+      border: 1px solid #ff8800;
+      padding: 10px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      box-shadow: 0 0 8px #ff8800;
+      transition: all 0.3s ease;
+    }
+    .resume-btn:hover {
+      background: #151515;
+      box-shadow: 0 0 15px #ff8800, 0 0 30px #ff6600;
+      transform: translateY(-2px);
+    }
+
+    /* 项目区域 */
+    #projects {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .project-card {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 26px;
+      border: 1px solid #222;
+      height: 100%;
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      border-color: #ff8800;
+      box-shadow: 0 0 15px rgba(255, 136, 0, 0.3);
+      transform: translateY(-4px);
+    }
+    /* 卡片标题：橙色光晕 */
+    .project-header h3 {
+      color: #ff8800;
+      text-shadow: 0 0 6px #ff8800;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+    /* 卡片副标题：浅蓝 */
+    .project-subtitle {
+      color: #88ddff;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .project-images {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .image-container {
+      flex: 1;
+      text-align: center;
+    }
+    .image-container img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    /* 图片注释：白色 */
+    .image-caption {
+      color: #eee;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+    /* 项目描述正文：白色 */
+    .project-description p {
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    /* 页脚：浅蓝 */
+    footer {
+      background: #000;
+      padding: 25px;
+      text-align: center;
+      margin-top: 50px;
+    }
+    footer p {
+      color: #88ddff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <h2>个人主页</h2>
+    <ul>
+      <li><a href="#home">首页</a></li>
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#projects">项目经历</a></li>
+    </ul>
+  </nav>
+
+  <!-- 首页 -->
+  <div id="home" class="parallax">
+    <h1>欢迎来到我的世界</h1>
+  </div>
+
+  <!-- 关于我（前置） -->
+  <section id="about">
+    <div class="about-content">
+      <h2>关于我</h2>
+      <p>1. 姓名：孙彦博</p>
+      <p>2. 星座 × 人格：天秤座 × INFJ</p>
+      <p>3. 兴趣爱好：乐队、篮球、健身、料理、写作</p>
+      <p class="resume-tip">简历获取（技术背景请看这里）</p>
+      <a href="孙彦博.pdf" download class="resume-btn">点击下载我的简历</a>
+    </div>
+
+    <!-- 右侧两张照片 -->
+    <div class="about-images">
+      <img src="image/p5.jpg">
+      <img src="image/p6.jpg">
+    </div>
+  </section>
+
+  <!-- 项目经历（后置） -->
+  <section id="projects">
+    <div class="projects">
+      <!-- 卡片1 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3>创业尝试：掌上潮玩机器人</h3>
+          <p class="project-subtitle">IP融合 × 模块化设计 × 可拼装 × 外形DIY</p>
+        </div>
+        <div class="project-images">
+          <div class="image-container">
+            <img src="image/p0.jpg" alt="概念图">
+            <p class="image-caption">原创概念设计</p>
+          </div>
+          <div class="image-container">
+            <img src="image/p1.jpg" alt="原理样机">
+            <p class="image-caption">功能原理样机</p>
+          </div>
+        </div>
+        <div class="project-description">
+          <p>IP内容与机器人的深度结合，打造可DIY拼装的掌上机器人，用户可自由更换外壳、调整功能模块，实现个性化定制体验。</p>
+        </div>
+      </div>
+
+      <!-- 卡片2 -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3>我做过的其他事情</h3>
+          <p class="project-subtitle">硬件设计 × 运动控制 × 算法开发</p>
+        </div>
+        <div class="project-images">
+          <div class="image-container">
+            <img src="image/p3.jpg" alt="硬件设计">
+            <p class="image-caption">机器人硬件设计</p>
+          </div>
+          <div class="image-container">
+            <img src="image/p4.jpg" alt="运动控制算法">
+            <p class="image-caption">运动控制算法开发</p>
+          </div>
+        </div>
+        <div class="project-description">
+          <p>从事机器人硬件设计，机器人运动控制算法开发，具备丰富的机器人从无到有全流程开发经验。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 | 我荒芜的生命仍然握在我充满想象力的手里 ❤️</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const parallax = document.querySelector('.parallax');
+      parallax.style.backgroundPositionY = window.scrollY * 0.5 + 'px';
+    });
+  </script>
+
+</body>
+</html>
